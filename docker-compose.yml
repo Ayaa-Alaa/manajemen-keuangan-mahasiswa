@@ -1,0 +1,17 @@
+# Opsional: MySQL 8 via Docker, kalau tidak pakai Laragon/XAMPP.
+# Jalankan: docker compose up -d   (lalu sesuaikan backend/.env)
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: keuangan-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: keuangan_mahasiswa
+    ports:
+      - "3306:3306"
+    volumes:
+      - keuangan_mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+volumes:
+  keuangan_mysql_data:
