@@ -11,8 +11,9 @@ export const pool = mysql.createPool({
   database: process.env.DB_NAME || 'keuangan_mahasiswa',
   waitForConnections: true,
   connectionLimit: 10,
-  dateStrings: true // tanggal kembali sebagai 'YYYY-MM-DD', tidak geser zona waktu
+  dateStrings: true, // tanggal kembali sebagai 'YYYY-MM-DD', tidak geser zona waktu
   ssl: process.env.DB_SSL === 'true' ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined
 })
 
 export default pool
+
